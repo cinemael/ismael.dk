@@ -1,0 +1,57 @@
+
+*{box-sizing:border-box}
+body{margin:auto;max-width:1120px;color:#242420;background:#fffefa;font:17px/1.53 Arial,sans-serif;letter-spacing:-.018em;border-inline:1px solid #deded7;padding:0 clamp(24px,6vw,86px)}
+
+header,footer{display:flex;justify-content:space-between;font-size:13px;padding:32px 0;color:#575751}
+a{color:inherit;text-underline-offset:4px}
+main{display:grid;gap:clamp(54px,7vw,98px);margin:46px 0 66px}
+
+section{display:grid;grid-template-columns:41% 53%;gap:6%;align-items:center}
+h1{font:normal clamp(31px,3.8vw,48px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:0 0 24px}
+p{margin:0;max-width:34ch;text-wrap:pretty}
+small{display:block;color:#686862;font-size:13px;margin-top:22px}
+
+img,video{display:block;width:100%;object-fit:cover}
+.hero{aspect-ratio:1.26;object-position:50% 28%}
+.sign{width:85%;aspect-ratio:1.1}
+.wide p{max-width:61ch;margin:0 0 24px}
+.printsteps{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;align-items:center}
+@media(max-width:720px){.printsteps{grid-template-columns:1fr}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair img{aspect-ratio:3/4}
+.assembly p{margin:0 0 24px;max-width:61ch}
+video{width:86%;aspect-ratio:9/16}
+.end{grid-template-columns:58% 36%}
+
+@media(max-width:720px){body{padding:0 6vw;font-size:16px}
+main{margin:22px 0 36px}
+section,.end{grid-template-columns:1fr;gap:18px}
+p{max-width:100%}
+.sign,video{width:74%}
+header,footer{font-size:12px}
+h1{font-size:36px;margin-bottom:16px}
+.wide img{width:100vw;margin-left:calc(-6vw - 1px)}
+}
+
+
+.program p+p{margin-top:1em}
+figure{width:min(100%,660px);margin:auto}
+h2,figcaption{font:normal 16px Arial;margin:0 0 18px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery img{aspect-ratio:1}
+button{border:none;background:none;padding:0;color:inherit;font:inherit;cursor:pointer}
+main button{display:block;width:100%;cursor:zoom-in}
+dialog{border:none;background:#fffefa;padding:16px;max-width:96vw;color:inherit}
+dialog::backdrop{background:#12120fe8}
+dialog img{max-width:88vw;width:auto;max-height:76vh;margin:auto;object-fit:contain}
+dialog div{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:12px}
+dialog button{padding:10px}
+dialog span{max-width:48ch;font-size:13px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:720px){.gallery{grid-template-columns:1fr 1fr}
+dialog div{gap:2px}
+dialog button{padding:8px}
+}
+
+
+section p+p{margin-top:1em}
