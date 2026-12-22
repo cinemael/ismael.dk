@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>At tænke fremtid gennem fiktion · Ismael Engelbreth</title>
+  <link rel="stylesheet" href="/assets/solarite.css">
+  <link rel="stylesheet" href="/assets/site.css">
+<style>
+  .exhibition-link {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: opacity .2s ease;
+  }
+
+  .exhibition-link:hover {
+    opacity: .55;
+  }
+
+  #exhibition-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(680px, 92vw);
+    height: fit-content;
+    max-height: 88dvh;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    color: #191919;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+  }
+
+  #exhibition-dialog:not([open]) {
+    display: none;
+  }
+
+  #exhibition-dialog[open] {
+    display: block;
+    animation: exhibition-in .25s ease;
+  }
+
+  #exhibition-dialog::backdrop {
+    background: rgba(0, 0, 0, .52);
+  }
+
+  #exhibition-dialog .exhibition-content {
+    display: block;
+    padding: 64px 60px 54px;
+  }
+
+  #exhibition-dialog .exhibition-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    padding: 5px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  #exhibition-dialog .exhibition-close:hover {
+    opacity: .5;
+  }
+
+  #exhibition-dialog h2 {
+    margin: 0 0 12px;
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+
+  #exhibition-dialog .exhibition-meta {
+    display: block;
+    margin: 0 0 32px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #707070;
+  }
+
+  #exhibition-dialog p {
+    margin: 0 0 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  #exhibition-dialog .exhibition-quote {
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  #exhibition-dialog .exhibition-copyright {
+    display: block;
+    margin-top: 32px;
+    font-size: 12px;
+    color: #707070;
+  }
+
+  html:has(#exhibition-dialog[open]) {
+    overflow: hidden;
+  }
+
+  @keyframes exhibition-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 600px) {
+    #exhibition-dialog .exhibition-content {
+      padding: 54px 26px 32px;
+    }
+
+    #exhibition-dialog h2 {
+      font-size: 25px;
+    }
+
+    #exhibition-dialog p {
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #exhibition-dialog[open] {
+      animation: none;
+    }
+  }
+</style>
+<link rel="canonical" href="https://ismael.dk/fremtid-gennem-fiktion/"></head>
+
+<body>
+
+<header class="bar" id="top">
+  <a class="brand" href="/">ismael<span>.dk</span></a>
+  <nav aria-label="Hovedmenu">
+    <a href="/#fagligt" aria-current="page">Projekter</a>
+    <a href="/#kreativt">Film og fritid</a>
+    <a href="/om-mig/">Om mig</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="intro">
+    <h1 class="projecttitle">At tænke fremtid gennem fiktion</h1>
+
+    <div>
+      <p>I vores første film gav vi Bogotá et vandforsyningssystem, der skulle sikre byens fremtid. I den næste lod vi det løbe over.</p>
+
+      <small>
+        Science Fiction, Technology and Society<br>
+        Aarhus Universitet · Efterår 2024
+      </small>
+
+      <small>
+        <a href="#city-of-dreams">The City of Dreams <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V18L3 11M10 18L17 11"/></svg></a>
+        &nbsp;&nbsp;
+        <a href="#film">Solarité <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2V18L3 11M10 18L17 11"/></svg></a>
+      </small>
+    </div>
+
+    <img src="/assets/a413a3073514cc.webp" alt="Stilbillede fra Solarité foran kuplen på Aarhus Ø">
+  </section>
+
+  <section>
+    <img src="/assets/f5100f665c26b2.webp" alt="Vores model af Bogotás vandkredsløb med mos, lys og et gyldent åndeligt træ">
+
+    <div>
+      <p>Hvordan ser en fremtid ud, man faktisk har lyst til at leve i?</p>
+
+      <p>Vi fandt et bud i solarpunk, en gren af science fiction, hvor teknologisk opfindsomhed og hensynet til naturen går hånd i hånd. Som led i vores digitale etnografi gennemgik vi 50 opslag fordelt på Instagram, Reddit, TikTok, Pinterest og Tumblr og gav dem stikord, så vi kunne sammenligne forestillingerne om hverdagen i et sådant samfund.</p>
+    </div>
+  </section>
+
+  <div class="story">
+    <p>Vores bud på fremtidens Bogotá fik den beskedne titel <em>The City of Dreams</em>. Her lader vi en ung kvinde fortælle om den forvandling, hun har været vidne til i sin hjemby. Gamle bygninger er blevet omdannet til reservoirer, der opsamler regnvand til byens afgrøder. Byen drives i fællesskab, og alles stemmer vejer lige tungt.</p>
+
+    <p>Som en del af opgaven skulle vi gøre brug af generativ AI. Vi skrev fortællingen sammen med ChatGPT, lod ElevenLabs lægge stemme til og genererede billederne i Photoshop med vores fund fra solarpunkmiljøet på sociale medier som visuelle pejlemærker.</p>
+  </div>
+
+  <!-- The City of Dreams -->
+
+  <div class="film" id="city-of-dreams">
+    <a class="watch"
+       href="https://www.youtube.com/watch?v=d_h0QQ33iYs"
+       target="_blank"
+       rel="noopener"
+       style="background-image:linear-gradient(#0005,#0007),url(https://i.ytimg.com/vi/d_h0QQ33iYs/maxresdefault.jpg)">
+       <span class="play-label">▷ Afspil The City of Dreams på YouTube <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg></span>
+    </a>
+
+    <div class="line">
+      <h2>The City of Dreams <span style="font-size:16px">(2024)</span></h2>
+
+      <a href="https://www.youtube.com/watch?v=d_h0QQ33iYs"
+         target="_blank"
+         rel="noopener">Se på YouTube <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg></a>
+    </div>
+  </div>
+
+  <!-- Den fysiske model -->
+
+  <div class="build">
+    <section class="printing">
+      <p>Dernæst byggede vi et lille stykke af byen. Vi tegnede reservoiret og soklen i 3D og printede dem sammen med en model med trælignende form, vi fandt på Thingiverse.</p>
+
+      <video
+        playsinline
+        muted
+        controls
+        preload="none"
+        aria-label="3D-printeren bygger det grønne reservoir lag for lag"
+        poster="/assets/6ed66953bdec43.jpeg"
+        src="/assets/fde1d604a4802e.mp4">
+      </video>
+    </section>
+
+    <div class="prints">
+      <div>
+        <div class="plate">
+          <img src="/assets/39e9044f03f9af.webp" alt="Beholderen klargjort til 3D-print">
+        </div>
+        <small>Fig. 1 · Reservoir</small>
+      </div>
+
+      <div>
+        <div class="plate">
+          <img src="/assets/10fe861f2a0417.webp" alt="Soklen, der skulle bære træet">
+        </div>
+        <small>Fig. 2 · Sokkel</small>
+      </div>
+
+      <div>
+        <div class="plate">
+          <img src="/assets/18307391471c55.png" alt="Figur 3. Træmodellen">
+        </div>
+        <small title="Living Tree Grasping Character af Dimborn på Thingiverse">Fig. 3 · Træmodellen</small>
+      </div>
+    </div>
+
+    <p>Ser man godt efter, ligner modellen af træet også mennesker, der holder om hinanden. Vi valgte figuren som et symbol på fællesskabet og på den næsten religiøse betydning, vi havde tillagt regnen i Bogotá.</p>
+  </div>
+
+  <section class="sun">
+    <div>
+      <div class="rim">
+        <img src="/assets/10bed4749ed25f.png" alt="Solmotivet på akrylpladen">
+      </div>
+
+      <small>Fig. 4 · Solmotivet på akrylpladen</small>
+    </div>
+
+    <div>
+      <p>Bunden skar vi ud af gennemsigtig akryl, så lyset kunne trænge op gennem vandet, og vandet helst ikke den anden vej.</p>
+
+      <p>Med laserskæreren graverede vi en sol i pladen. Under den skiftede et LED-panel mellem blåt og violet for at efterligne den UV-behandling, der rensede vandet i vores fiktive by.</p>
+    </div>
+  </section>
+
+  <div class="trial">
+    <img alt="Modellen med det gyldne træ og lys under akrylpladen" src="/assets/b8c4a4d0786ee8.webp">
+
+    <video
+      playsinline
+      muted
+      controls
+      preload="none"
+      aria-label="Vi hælder vand i den oplyste model"
+      poster="/assets/4eb07329e63535.jpeg"
+      src="/assets/975c59838e6cc7.mp4">
+    </video>
+
+    <small>Før vi dækkede modellen med mos, prøvede vi selv at fremkalde (simuleret) regnvejr i Bogotá.</small>
+  </div>
+
+  <!-- Fra utopi til teknologikritik -->
+
+  <div class="text">
+    <p>Vi dækkede plastikken med mos. Da vi senere overvejede at lade utopien gå i opløsning, noterede vi os, at det derfor alligevel ikke gjorde så meget, at mosset så lidt trist ud.</p>
+
+    <p>Vi havde brugt en del tid på at finde ud af, hvordan alle i Bogotá kunne få vand. Vi havde til gengæld ikke skænket det en tanke, hvem der ejede rørene.</p>
+
+    <p>Det blev afsættet for vores anden film, <em>Solarité</em>. Med inspiration fra Langdon Winners spørgsmål om, hvorvidt tekniske genstande kan have politiske egenskaber, vendte vi blikket mod den magt, vi selv havde bygget ind i byens vandforsyning.</p>
+  </div>
+
+  <section>
+    <div>
+      <p>Hvordan ser regnen ud, når vi betragter den for dens egen skyld?</p>
+
+      <p>Det spørgsmål tog vi med fra vores læsning af Martin Heidegger. I den første film havde vi været så optagede af at opsamle, rense og fordele regnen, at vi næsten udelukkende havde set den som en ressource.</p>
+    </div>
+
+    <div class="mood">
+      <img src="/assets/c05f9f8cb5d29c.webp" alt="Moodboard til Solarité med vandplanter, menneskekroppe og byrum i farver og sort-hvid">
+
+      <small>Vores moodboard til Solarité. Vi vendte især tilbage til vandet og de lange indstillinger i Andrej Tarkovskijs <em>Solaris</em>.</small>
+    </div>
+  </section>
+
+  <!-- Solarité -->
+
+  <div class="film" id="film">
+    <p>I <em>Solarité</em> vender vi tilbage til Bogotá årtier senere. Santiago er stadig direktør for selskabet Solarité. Efterhånden som han har opkøbt byens teknologiske infrastruktur, har han også overtaget styringen af byen. Byens fremtid er ikke længere et fælles anliggende.</p>
+
+    <a class="watch"
+       href="https://www.youtube.com/watch?v=uz8LnmXiSIg"
+       target="_blank"
+       rel="noopener"
+       style="background-image:linear-gradient(#0005,#0007),url(/assets/a413a3073514cc.webp)">
+       <span class="play-label">▷ Afspil Solarité på YouTube <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg></span>
+    </a>
+
+    <div class="line">
+      <h2>Solarité <span style="font-size:16px">(2024)</span></h2>
+
+      <a href="https://www.youtube.com/watch?v=uz8LnmXiSIg"
+         target="_blank"
+         rel="noopener">Se på YouTube <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg></a>
+    </div>
+  </div>
+
+  <div class="text">
+    <p>Vi fandt vores Bogotá på havnen i Aarhus. Her fulgte vi Santiago langs vandet fra Navitas til Aarhus Ø. Fra øverste etage af INCUBA på Katrinebjerg kunne han se ud over sit livsværk.</p>
+
+    <p>I klipningen lod vi først vandet løbe, som det skulle. Vi dvælede ved dråberne, mosset og det skiftende lys, før vi forlod modellens mættede farver til fordel for et sort-hvidt Aarhus. Efterhånden blev klippene kortere, og vi rykkede tættere på Santiago. Indimellem vendte vi tilbage til modellen. Nu løb vandet over.</p>
+
+    <p>Til fortællerstemmen lånte vi linjer fra Juliana Spahrs digtsamling <em>This Connection of Everyone with Lungs</em> og skrev videre på dem. Hos Spahr forbinder den luft, vi indånder, os med hinanden. Vi tillod os at spørge, om teknologien også har lunger. Hvem stemmen tilhører, lod vi stå åbent.</p>
+  </div>
+
+  <!-- Udstillingen -->
+
+  <section class="exhibit">
+  <div class="note">
+    <h2>På udstillingen</h2>
+
+    <p>Vi bad de besøgende om at spille rollen som regn. Med de små bægre kunne de hælde vand i modellen og sammen holde byens vandforsyning i gang.</p>
+
+    <button
+      type="button"
+      class="exhibition-link"
+      id="open-exhibition"
+      aria-haspopup="dialog"
+      aria-controls="exhibition-dialog">
+      Læs den originale udstillingstekst <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg>
+    </button>
+  </div>
+
+  <img
+    src="/assets/8fac351144a253.webp"
+    alt="Vandmodellen med lys fra LED-panelet under akrylpladen">
+</section>
+
+  <div class="credits">
+    <p>Et projekt af Ismael Kreie Engelbreth Larsen, Magnus Vincent Ancker, Mikkel Grønberg og Lauge Sigurdur Jensen.</p>
+  </div>
+
+  <!-- Individuel opgave -->
+
+  <section class="notes">
+    <div class="fossil">
+      <img src="/assets/ddbf31ab895781.webp" alt="AI-genereret illustration fra min opgave. Forskere udgraver dyreknogler.">
+
+      <small>Illustrationen er genereret med AI som foreskrevet i opgaven.</small>
+    </div>
+
+    <div class="note">
+      <h2>The Silent Plea of Fossils</h2>
+
+      <p>I min individuelle opgave forsøgte jeg at se på vores egen tid fra den anden ende. Hvis fremtidens forskere især finder knogler fra de dyr, vi har holdt som husdyr, hvad vil de så slutte om os?</p>
+
+      <p>I <em>The Silent Plea of Fossils</em> graver et øsamfund knoglerne fri af lag af plastik. Fundet deler øens beboere. Nogle vil igen begynde at holde dyr som kvæg og grise for at få deres samfund på fode igen. Andre er overbeviste om, at de netop har fundet sporene efter det, der gik galt.</p>
+    </div>
+  </section>
+
+</main>
+
+<dialog data-no-caption aria-label="Billedvisning">
+  <img alt="">
+  <div>
+    <button aria-label="Forrige billede"><svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10H2L9 3M2 10L9 17"/></svg></button>
+    <span aria-live="polite"></span>
+    <button aria-label="Næste billede"><svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H18L11 3M18 10L11 17"/></svg></button>
+    <button>Luk</button>
+  </div>
+</dialog>
+
+<div class="route">
+  <a href="/#fagligt"><svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10H2L9 3M2 10L9 17"/></svg> Oversigt</a>
+  <a href="/bag-kameraet/">Bag kameraet <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10H18L11 3M18 10L11 17"/></svg></a>
+</div>
+
+<footer class="bottom">
+  <span>
+    Ismael Engelbreth ·
+    <a href="mailto:ismaelengelbreth@gmail.com">Mail <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg></a> ·
+    <a href="https://www.linkedin.com/in/ismaelengelbreth/">LinkedIn <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M5 4H16V15"/></svg></a>
+  </span>
+
+  <a href="#top">Til toppen <svg class="arrow" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18V2L3 9M10 2L17 9"/></svg></a>
+</footer>
+
+<script src="/assets/gallery.js"></script>
+<dialog
+  id="exhibition-dialog"
+  aria-labelledby="exhibition-title">
+
+  <button
+    type="button"
+    class="exhibition-close"
+    aria-label="Luk udstillingsteksten"
+    autofocus>
+    ×
+  </button>
+
+  <article class="exhibition-content" lang="en">
+
+    <h2 id="exhibition-title">The City of Dreams</h2>
+
+    <small class="exhibition-meta">
+      2024<br>
+      Ismael Kreie Engelbreth Larsen, Magnus Vincent Ancker,
+      Mikkel Grønberg &amp; Lauge Sigurdur Jensen
+    </small>
+
+    <p class="exhibition-quote">“[…] The city also had the backing of Santiago Moreno, the CEO of Solarité, the green tech company that installed most of Bogotá’s solar grids and developed our water-recycling system. Solarité helped us transform old infrastructure, converting buildings into water reservoirs that collect rain and store it during the dry season. […] Thanks to him, every rooftop garden and vertical farm in the city has a source of power from the sun, and every drop of water that falls on Bogotá is saved, cherished, and used to grow life.”</p>
+
+    <p>This sculpture envisions Bogotá in a Solarpunk future, where nature and technology harmonize to sustain life. Inspired by ethnographic research and AI-generated narratives, the model portrays a water system vital to the city’s existence. Rainwater, revered as sacred, is collected in reservoirs formed from repurposed buildings and purified using advanced yet sustainable methods.</p>
+
+    <p>The installation features symbolic elements: a water-containing foundation, UV-representative lighting, and a golden tree-like figure embracing nature and humanity. Its structure draws from Inca religious architecture, highlighting reverence for the sun and natural terrain. Moss covers the entire structure, integrating nature into the technological design, while interactive elements allow visitors to “become rain”, pouring water into the system and embodying Bogotá’s ethos of collective care for every drop.</p>
+
+    <p>This artwork encapsulates the artists’ understanding of Solarpunk’s vision of sustainability, presenting a utopian narrative where ancient reverence meets futuristic, technological innovation.</p>
+
+    <small class="exhibition-copyright">
+      Copyright 2024, The Artists
+    </small>
+
+  </article>
+</dialog>
+
+<script>
+  const exhibitionDialog = document.getElementById('exhibition-dialog');
+  const exhibitionOpen = document.getElementById('open-exhibition');
+  const exhibitionClose = exhibitionDialog.querySelector('.exhibition-close');
+
+  exhibitionOpen.addEventListener('click', () => {
+    exhibitionDialog.showModal();
+    exhibitionDialog.scrollTop = 0;
+  });
+
+  exhibitionClose.addEventListener('click', () => {
+    exhibitionDialog.close();
+  });
+
+  exhibitionDialog.addEventListener('click', (event) => {
+    if (event.target === exhibitionDialog) {
+      const rect = exhibitionDialog.getBoundingClientRect();
+
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        exhibitionDialog.close();
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
