@@ -6,6 +6,153 @@
   <title>At tænke fremtid gennem fiktion · Ismael Engelbreth</title>
   <link rel="stylesheet" href="assets/solarite.css">
   <link rel="stylesheet" href="assets/site.css">
+<style>
+  .exhibition-link {
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: opacity .2s ease;
+  }
+
+  .exhibition-link:hover {
+    opacity: .55;
+  }
+
+  #exhibition-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(680px, 92vw);
+    height: fit-content;
+    max-height: 88dvh;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    color: #191919;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+  }
+
+  #exhibition-dialog:not([open]) {
+    display: none;
+  }
+
+  #exhibition-dialog[open] {
+    display: block;
+    animation: exhibition-in .25s ease;
+  }
+
+  #exhibition-dialog::backdrop {
+    background: rgba(0, 0, 0, .52);
+  }
+
+  #exhibition-dialog .exhibition-content {
+    display: block;
+    padding: 64px 60px 54px;
+  }
+
+  #exhibition-dialog .exhibition-close {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    padding: 5px;
+    border: none;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  #exhibition-dialog .exhibition-close:hover {
+    opacity: .5;
+  }
+
+  #exhibition-dialog h2 {
+    margin: 0 0 12px;
+    font-family: inherit;
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+  }
+
+  #exhibition-dialog .exhibition-meta {
+    display: block;
+    margin: 0 0 32px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #707070;
+  }
+
+  #exhibition-dialog p {
+    margin: 0 0 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.65;
+    text-align: left;
+  }
+
+  #exhibition-dialog .exhibition-quote {
+    font-style: italic;
+    margin-bottom: 32px;
+  }
+
+  #exhibition-dialog .exhibition-copyright {
+    display: block;
+    margin-top: 32px;
+    font-size: 12px;
+    color: #707070;
+  }
+
+  html:has(#exhibition-dialog[open]) {
+    overflow: hidden;
+  }
+
+  @keyframes exhibition-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 600px) {
+    #exhibition-dialog .exhibition-content {
+      padding: 54px 26px 32px;
+    }
+
+    #exhibition-dialog h2 {
+      font-size: 25px;
+    }
+
+    #exhibition-dialog p {
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #exhibition-dialog[open] {
+      animation: none;
+    }
+  }
+</style>
 </head>
 
 <body>
@@ -55,7 +202,7 @@
   <div class="story">
     <p>Vores bud på fremtidens Bogotá fik den beskedne titel <em>The City of Dreams</em>. Her lader vi en ung kvinde fortælle om den forvandling, hun har været vidne til i sin hjemby. Gamle bygninger er blevet omdannet til reservoirer, der opsamler regnvand til byens afgrøder. Byen drives i fællesskab, og alles stemmer vejer lige tungt.</p>
 
-    <p>Som en del af opgaven skulle vi gøre brug af generativ AI. Vi skrev fortællingen sammen med ChatGPT, lod ElevenLabs lægge stemme til og genererede billederne i Photoshop med afsæt i det visuelle materiale fra vores feltarbejde.</p>
+    <p>Som en del af opgaven skulle vi gøre brug af generativ AI. Vi skrev fortællingen sammen med ChatGPT, lod ElevenLabs lægge stemme til og genererede billederne i Photoshop med vores fund fra solarpunkmiljøet på sociale medier som visuelle pejlemærker.</p>
   </div>
 
   <!-- The City of Dreams -->
@@ -210,30 +357,25 @@
   <!-- Udstillingen -->
 
   <section class="exhibit">
-    <div class="note">
-      <h2>På udstillingen</h2>
+  <div class="note">
+    <h2>På udstillingen</h2>
 
-      <p>Vi bad de besøgende om at spille rollen som regn. Med de små bægre kunne de hælde vand i modellen og sammen holde byens vandforsyning i gang.</p>
+    <p>Vi bad de besøgende om at spille rollen som regn. Med de små bægre kunne de hælde vand i modellen og sammen holde byens vandforsyning i gang.</p>
 
-      <details>
-        <summary>Læs den originale udstillingstekst</summary>
+    <button
+      type="button"
+      class="exhibition-link"
+      id="open-exhibition"
+      aria-haspopup="dialog"
+      aria-controls="exhibition-dialog">
+      Læs den originale udstillingstekst &#8599;&#65038;
+    </button>
+  </div>
 
-        <div lang="en">
-          <p>“[…] The city also had the backing of Santiago Moreno, the CEO of Solarité, the green tech company that installed most of Bogotá’s solar grids and developed our water-recycling system. Solarité helped us transform old infrastructure, converting buildings into water reservoirs that collect rain and store it during the dry season. […] Thanks to him, every rooftop garden and vertical farm in the city has a source of power from the sun, and every drop of water that falls on Bogotá is saved, cherished, and used to grow life.”</p>
-
-          <p>This sculpture envisions Bogotá in a Solarpunk future, where nature and technology harmonize to sustain life. Inspired by ethnographic research and AI-generated narratives, the model portrays a water system vital to the city’s existence. Rainwater, revered as sacred, is collected in reservoirs formed from repurposed buildings and purified using advanced yet sustainable methods.</p>
-
-          <p>The installation features symbolic elements: a water-containing foundation, UV-representative lighting, and a golden tree-like figure embracing nature and humanity. Its structure draws from Inca religious architecture, highlighting reverence for the sun and natural terrain. Moss covers the entire structure, integrating nature into the technological design, while interactive elements allow visitors to “become rain”, pouring water into the system and embodying Bogotá’s ethos of collective care for every drop.</p>
-
-          <p>This artwork encapsulates the artists’ understanding of Solarpunk’s vision of sustainability, presenting a utopian narrative where ancient reverence meets futuristic, technological innovation.</p>
-
-          <small>Copyright 2024, The Artists</small>
-        </div>
-      </details>
-    </div>
-
-    <img src="assets/8fac351144a253.webp" alt="Vandmodellen med lys fra LED-panelet under akrylpladen">
-  </section>
+  <img
+    src="assets/8fac351144a253.webp"
+    alt="Vandmodellen med lys fra LED-panelet under akrylpladen">
+</section>
 
   <div class="credits">
     <p>Et projekt af Ismael Kreie Engelbreth Larsen, Magnus Vincent Ancker, Mikkel Grønberg og Lauge Sigurdur Jensen.</p>
@@ -285,6 +427,72 @@
 </footer>
 
 <script src="assets/gallery.js"></script>
+<dialog
+  id="exhibition-dialog"
+  aria-labelledby="exhibition-title">
+
+  <button
+    type="button"
+    class="exhibition-close"
+    aria-label="Luk udstillingsteksten"
+    autofocus>
+    ×
+  </button>
+
+  <article class="exhibition-content" lang="en">
+
+    <h2 id="exhibition-title">The City of Dreams</h2>
+
+    <small class="exhibition-meta">
+      2024<br>
+      Ismael Kreie Engelbreth Larsen, Magnus Vincent Ancker,
+      Mikkel Grønberg &amp; Lauge Sigurdur Jensen
+    </small>
+
+    <p class="exhibition-quote">“[…] The city also had the backing of Santiago Moreno, the CEO of Solarité, the green tech company that installed most of Bogotá’s solar grids and developed our water-recycling system. Solarité helped us transform old infrastructure, converting buildings into water reservoirs that collect rain and store it during the dry season. […] Thanks to him, every rooftop garden and vertical farm in the city has a source of power from the sun, and every drop of water that falls on Bogotá is saved, cherished, and used to grow life.”</p>
+
+    <p>This sculpture envisions Bogotá in a Solarpunk future, where nature and technology harmonize to sustain life. Inspired by ethnographic research and AI-generated narratives, the model portrays a water system vital to the city’s existence. Rainwater, revered as sacred, is collected in reservoirs formed from repurposed buildings and purified using advanced yet sustainable methods.</p>
+
+    <p>The installation features symbolic elements: a water-containing foundation, UV-representative lighting, and a golden tree-like figure embracing nature and humanity. Its structure draws from Inca religious architecture, highlighting reverence for the sun and natural terrain. Moss covers the entire structure, integrating nature into the technological design, while interactive elements allow visitors to “become rain”, pouring water into the system and embodying Bogotá’s ethos of collective care for every drop.</p>
+
+    <p>This artwork encapsulates the artists’ understanding of Solarpunk’s vision of sustainability, presenting a utopian narrative where ancient reverence meets futuristic, technological innovation.</p>
+
+    <small class="exhibition-copyright">
+      Copyright 2024, The Artists
+    </small>
+
+  </article>
+</dialog>
+
+<script>
+  const exhibitionDialog = document.getElementById('exhibition-dialog');
+  const exhibitionOpen = document.getElementById('open-exhibition');
+  const exhibitionClose = exhibitionDialog.querySelector('.exhibition-close');
+
+  exhibitionOpen.addEventListener('click', () => {
+    exhibitionDialog.showModal();
+    exhibitionDialog.scrollTop = 0;
+  });
+
+  exhibitionClose.addEventListener('click', () => {
+    exhibitionDialog.close();
+  });
+
+  exhibitionDialog.addEventListener('click', (event) => {
+    if (event.target === exhibitionDialog) {
+      const rect = exhibitionDialog.getBoundingClientRect();
+
+      if (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      ) {
+        exhibitionDialog.close();
+      }
+    }
+  });
+</script>
 
 </body>
 </html>
