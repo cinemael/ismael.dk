@@ -105,7 +105,8 @@ dialog[data-no-caption] button:last-child{margin-left:auto}
 .bottom a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .bottom .brand{justify-self:start;font:21px Georgia,serif;letter-spacing:-.06em;color:#242420;gap:0}
 .bottom .brand span{font:inherit}
-.bottom .contact{display:flex;gap:clamp(14px,3vw,28px)}
+.bottom .brand{white-space:nowrap}
+.bottom .contact{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}
 .bottom .contact a:is(:hover,:focus-visible){text-decoration:underline}
 .bottom .up{justify-self:end;justify-content:flex-end;width:44px;font-size:18px}
 @media(prefers-reduced-motion:no-preference){
