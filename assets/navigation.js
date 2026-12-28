@@ -10,7 +10,8 @@
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
     if (id === 'top') {
       window.scrollTo(0, 0);
-      document.querySelector('.bar .brand')?.focus({preventScroll:true});
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
     } else {
       target.scrollIntoView({block:'start'});
       const heading = target.querySelector('h2') || target;

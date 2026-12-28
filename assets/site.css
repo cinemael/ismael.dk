@@ -169,3 +169,6 @@ dialog[data-no-caption] button:last-child{margin-left:auto}
 @media (prefers-reduced-motion:no-preference) {
   .email::after { transition:opacity .16s ease }
 }
+
+/* Scroll destinations are headings, not controls. */
+#fagligt h2:focus, #kreativt h2:focus, header#top:focus { outline:none }
