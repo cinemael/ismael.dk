@@ -6,7 +6,6 @@ document.querySelectorAll('.email .address').forEach(address => {
   button.type = 'button';
   button.className = 'address';
   button.textContent = email;
-  button.title = 'Kopiér mailadresse';
   button.setAttribute('aria-label', 'Kopiér mailadresse ' + email);
   address.replaceWith(button);
   let timer;
@@ -14,8 +13,10 @@ document.querySelectorAll('.email .address').forEach(address => {
     clearTimeout(timer);
     try {
       await navigator.clipboard.writeText(email);
-      status.textContent = 'Kopieret';
+      status.classList.add('success');
+      status.textContent = 'Mailadressen er kopieret';
     } catch {
+      status.classList.remove('success');
       const range = document.createRange();
       range.selectNodeContents(button);
       const selection = window.getSelection();
@@ -23,6 +24,9 @@ document.querySelectorAll('.email .address').forEach(address => {
       selection.addRange(range);
       status.textContent = 'Kopiér manuelt';
     }
-    timer = setTimeout(() => { status.textContent = ''; }, 2500);
+    timer = setTimeout(() => {
+      status.textContent = '';
+      status.classList.remove('success');
+    }, status.classList.contains('success') ? 1600 : 3000);
   });
 });

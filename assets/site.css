@@ -152,3 +152,20 @@ dialog[data-no-caption] button:last-child{margin-left:auto}
 @media (max-width:380px), (min-width:541px) and (max-width:610px) {
   .profiles .copy-status { left:0; bottom:100%; transform:none }
 }
+
+
+/* Reserve space so the feedback never moves the links. */
+.email { padding-right:21px }
+.email .copy-status.success {
+  clip-path:inset(50%); overflow:hidden; width:1px; height:1px; padding:0;
+  top:0; left:0; bottom:auto; transform:none;
+}
+.email::after {
+  content:""; position:absolute; top:50%; right:3px; width:5px; height:10px;
+  border:solid #994322; border-width:0 1.7px 1.7px 0;
+  transform:translateY(-65%) rotate(45deg); opacity:0; pointer-events:none;
+}
+.email:has(.success)::after { opacity:1 }
+@media (prefers-reduced-motion:no-preference) {
+  .email::after { transition:opacity .16s ease }
+}
